@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>大肥鱼 · 记忆面板</title>
+<style>
+  :root{
+    --bg:#0c141b; --panel:#111e27; --panel2:#0f1a22; --line:#20323d;
+    --text:#dbe7ec; --muted:#7f97a3; --accent:#5eead4; --warn:#fbbf24; --bad:#fb7185;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#16303a 0,var(--bg) 55%);color:var(--text);
+       font:14px/1.55 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;min-height:100vh}
+  header{padding:20px 24px 10px;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between}
+  h1{margin:0;font-size:20px;letter-spacing:.04em}
+  h1 small{color:var(--muted);font-weight:400;font-size:12px;margin-left:8px}
+  .stats{display:flex;gap:10px;flex-wrap:wrap}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-width:84px}
+  .stat b{display:block;font-size:20px;color:var(--accent);line-height:1.2}
+  .stat span{color:var(--muted);font-size:11px}
+  main{padding:8px 24px 32px;max-width:1200px;margin:0 auto}
+  .tabs{display:flex;gap:6px;margin:10px 0 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .tab{background:none;border:0;color:var(--muted);padding:9px 14px;cursor:pointer;font-size:14px;border-bottom:2px solid transparent}
+  .tab.on{color:var(--accent);border-bottom-color:var(--accent)}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  input,button{font:inherit}
+  input[type=text],input[type=date]{background:var(--panel2);border:1px solid var(--line);color:var(--text);
+       border-radius:9px;padding:8px 11px;outline:none;min-width:220px}
+  input:focus{border-color:var(--accent)}
+  button{background:#17303a;border:1px solid #2a4a57;color:var(--text);border-radius:9px;padding:7px 12px;cursor:pointer}
+  button:hover{border-color:var(--accent);color:var(--accent)}
+  button.bad{border-color:#5b2a33;color:#fda4af}
+  table{width:100%;border-collapse:collapse;margin-top:12px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #182832;vertical-align:top}
+  th{color:var(--muted);font-weight:500;font-size:12px}
+  td.id{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tag{display:inline-block;font-size:11px;color:var(--muted);border:1px solid var(--line);
+       border-radius:999px;padding:1px 7px;margin-right:5px;white-space:nowrap}
+  .tag.hot{color:var(--warn);border-color:#4a3a16}
+  .muted{color:var(--muted)}
+  .empty{color:var(--muted);padding:22px 4px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:12px}
+  .card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px}
+  .card h3{margin:0 0 4px;font-size:15px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+  .card p{margin:6px 0 10px;color:#b9cbd3;min-height:38px}
+  .type{font-size:11px;color:var(--muted);font-weight:400}
+  .story{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #182832}
+  .story .day{color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .story.milestone .txt{color:#fde68a}
+  .graph-wrap{overflow:auto;background:var(--panel2);border:1px solid var(--line);border-radius:12px}
+  svg{display:block;width:100%;height:auto;min-width:560px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:8px}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+  .toast{position:fixed;right:20px;bottom:20px;background:#17303a;border:1px solid var(--accent);
+         color:var(--text);padding:10px 14px;border-radius:10px;opacity:0;transform:translateY(8px);
+         transition:.2s;pointer-events:none}
+  .toast.on{opacity:1;transform:none}
+  @media (max-width:720px){ main,header{padding-left:14px;padding-right:14px} th:nth-child(3),td:nth-child(3){display:none} }
+</style>
+</head>
+<body>
+<header>
+  <h1>大肥鱼 · 记忆面板 <small id="ver"></small></h1>
+  <div class="stats" id="stats"></div>
+</header>
+<main>
+  <div class="tabs">
+    <button class="tab on" data-tab="memory">记忆</button>
+    <button class="tab" data-tab="entities">实体卡</button>
+    <button class="tab" data-tab="story">故事</button>
+    <button class="tab" data-tab="graph">关系图</button>
+  </div>
+
+  <section class="panel" id="tab-memory">
+    <div class="row">
+      <input id="q" type="text" placeholder="搜一句，比如：B站号 / 火羽 / 早餐" />
+      <button id="btn-search">搜索</button>
+      <button id="btn-reset">看全部</button>
+      <span class="muted" id="search-hint"></span>
+    </div>
+    <table>
+      <thead><tr><th>#</th><th>记得的事</th><th>重要度 / 被想起</th><th>操作</th></tr></thead>
+      <tbody id="fact-rows"></tbody>
+    </table>
+    <div class="empty" id="fact-empty" hidden>这里空空的。</div>
+  </section>
+
+  <section class="panel" id="tab-entities" hidden>
+    <div class="row"><span class="muted">实体卡由 dream 更新；也可以手动改摘要。</span></div>
+    <div class="cards" id="entity-cards"></div>
+  </section>
+
+  <section class="panel" id="tab-story" hidden>
+    <div class="row">
+      <input id="dream-day" type="date" />
+      <button id="btn-dream">补做这一天的梦</button>
+      <span class="muted">不选日期就补昨天</span>
+    </div>
+    <div id="story-list"></div>
+  </section>
+
+  <section class="panel" id="tab-graph" hidden>
+    <div class="row"><span class="muted">边 = 同一件事里一起出现；越粗越常一起出现。</span></div>
+    <div class="graph-wrap"><svg id="graph" viewBox="0 0 640 480" role="img" aria-label="实体关系图"></svg></div>
+    <div class="legend" id="legend"></div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const API = window.AstrBotPluginPage;
+  const $ = (s) => document.querySelector(s);
+  const COLORS = {person:"#5eead4", self:"#93c5fd", streamer:"#fbbf24", game:"#c4b5fd",
+                  platform:"#f9a8d4", account:"#86efac", topic:"#fca5a5", thing:"#94a3b8"};
+  let cache = {facts: [], entities: [], narratives: []};
+
+  function toast(msg, bad) {
+    const el = $("#toast"); el.textContent = msg;
+    el.style.borderColor = bad ? "var(--bad)" : "var(--accent)";
+    el.classList.add("on"); setTimeout(() => el.classList.remove("on"), 2200);
+  }
+  function esc(s) {
+    return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  }
+  function fmtDay(d) { return String(d || "").slice(5); }
+
+  function renderStats(s) {
+    $("#ver").textContent = "schema v" + s.version;
+    const items = [["在记", s.facts], ["回收站", s.deleted], ["实体", s.entities],
+                   ["关联", s.links], ["叙事", s.narratives], ["向量", s.vectors], ["梦", s.dreams]];
+    $("#stats").innerHTML = items.map(([k, v]) =>
+      `<div class="stat"><b>${v}</b><span>${k}</span></div>`).join("");
+  }
+
+  function renderFacts(list) {
+    const rows = list || [];
+    $("#fact-empty").hidden = rows.length > 0;
+    $("#fact-rows").innerHTML = rows.map((f) => {
+      const tags = [`<span class="tag">${esc(f.kind)}</span>`];
+      if (f.key) tags.push(`<span class="tag">${esc(f.key)}</span>`);
+      if (f.count > 0) tags.push(`<span class="tag hot">×${f.count}</span>`);
+      if (f.deleted) tags.push(`<span class="tag">已忘</span>`);
+      const action = f.deleted
+        ? `<button data-restore="${f.id}" data-scope="${esc(f.scope)}">恢复</button>`
+        : `<button class="bad" data-forget="${f.id}" data-scope="${esc(f.scope)}">忘记</button>`;
+      return `<tr>
+        <td class="id">#${f.id}</td>
+        <td>${tags.join("")}<div>${esc(f.text)}</div><div class="muted" style="font-size:11px">${esc(f.ts_text)}</div></td>
+        <td>${Number(f.importance).toFixed(2)}<div class="muted" style="font-size:11px">×${f.count || 0}</div></td>
+        <td>${action}</td></tr>`;
+    }).join("");
+  }
+
+  function renderEntities(list) {
+    $("#entity-cards").innerHTML = (list || []).map((e) => `
+      <div class="card">
+        <h3>${esc(e.name)}<span class="type">${esc(e.type)}</span></h3>
+        <p>${esc(e.summary || "还没写摘要")}</p>
+        <button data-entity="${esc(e.name)}">改摘要</button>
+      </div>`).join("") || `<div class="empty">还没有实体卡。</div>`;
+  }
+
+  function renderStories(list) {
+    $("#story-list").innerHTML = (list || []).map((n) => `
+      <div class="story ${n.kind === "milestone" ? "milestone" : ""}">
+        <span class="day">${fmtDay(n.day)}</span>
+        <span class="txt">${n.kind === "milestone" ? "★ " : ""}${esc(n.text)}</span>
+      </div>`).join("") || `<div class="empty">还没做梦。等 00:30，或点上面的「补做」。</div>`;
+  }
+
+  async function load() {
+    const data = await API.apiGet("dashboard");
+    cache = data;
+    renderStats(data.stats || {});
+    renderFacts(data.facts || []);
+    renderEntities(data.entities || []);
+    renderStories(data.narratives || []);
+  }
+
+  async function search() {
+    const q = $("#q").value.trim();
+    if (!q) return reset();
+    $("#search-hint").textContent = "搜「" + q + "」";
+    const data = await API.apiGet("search", { q });
+    const hits = (data.hits || []).map((h) => ({
+      id: h.id, text: h.text, kind: h.kind, key: h.key,
+      importance: h.score, count: 0, ts_text: "score " + h.score + " · sem " + (h.sem || 0),
+    }));
+    renderFacts(hits);
+  }
+
+  async function reset() {
+    $("#q").value = ""; $("#search-hint").textContent = "";
+    renderFacts(cache.facts || []);
+  }
+
+  async function drawGraph() {
+    const data = await API.apiGet("graph");
+    const svg = $("#graph");
+    const nodes = data.nodes || [], edges = data.edges || [];
+    const W = 640, H = 480, cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.34;
+    const pos = new Map();
+    nodes.forEach((n, i) => {
+      const a = (Math.PI * 2 * i) / Math.max(1, nodes.length) - Math.PI / 2;
+      pos.set(n.id, { x: cx + R * Math.cos(a), y: cy + R * Math.sin(a), n });
+    });
+    const maxW = Math.max(1, ...edges.map((e) => e.weight));
+    const parts = [];
+    for (const e of edges) {
+      const a = pos.get(e.source), b = pos.get(e.target);
+      if (!a || !b) continue;
+      parts.push(`<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}"
+        stroke="#2b4a57" stroke-width="${(1 + 4 * e.weight / maxW).toFixed(1)}" opacity=".85" />`);
+      parts.push(`<text x="${((a.x + b.x) / 2).toFixed(1)}" y="${((a.y + b.y) / 2).toFixed(1)}"
+        fill="#5b7b88" font-size="10" text-anchor="middle">${e.weight}</text>`);
+    }
+    for (const n of nodes) {
+      const p = pos.get(n.id); if (!p) continue;
+      const c = COLORS[n.type] || COLORS.thing;
+      parts.push(`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${8 + Math.min(10, n.facts || 0)}"
+        fill="${c}" fill-opacity=".9" stroke="#0c141b" stroke-width="2"><title>${esc(n.name)}：${esc(n.summary || "")}</title></circle>`);
+      parts.push(`<text x="${p.x.toFixed(1)}" y="${(p.y + 22).toFixed(1)}" fill="#dbe7ec"
+        font-size="12" text-anchor="middle">${esc(n.name)}</text>`);
+    }
+    svg.innerHTML = parts.join("");
+    $("#legend").innerHTML = Object.entries(COLORS).map(([k, v]) =>
+      `<span><i class="dot" style="background:${v}"></i>${k}</span>`).join("");
+  }
+
+  document.querySelectorAll(".tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("on", b === btn));
+      ["memory", "entities", "story", "graph"].forEach((k) => {
+        $("#tab-" + k).hidden = k !== btn.dataset.tab;
+      });
+      if (btn.dataset.tab === "graph") drawGraph().catch((e) => toast(String(e), true));
+    });
+  });
+
+  $("#btn-search").addEventListener("click", () => search().catch((e) => toast(String(e), true)));
+  $("#q").addEventListener("keydown", (e) => { if (e.key === "Enter") search().catch((err) => toast(String(err), true)); });
+  $("#btn-reset").addEventListener("click", reset);
+
+  document.addEventListener("click", async (e) => {
+    const t = e.target.closest("button");
+    if (!t) return;
+    if (t.dataset.forget) {
+      if (!confirm("忘掉 #" + t.dataset.forget + "？会进回收站。")) return;
+      const r = await API.apiPost("fact/delete", { id: Number(t.dataset.forget), scope: t.dataset.scope });
+      toast(r.ok ? "忘了" : "没找到这条", !r.ok); await load();
+    } else if (t.dataset.restore) {
+      const r = await API.apiPost("fact/restore", { id: Number(t.dataset.restore), scope: t.dataset.scope });
+      toast(r.ok ? "捡回来了" : "回收站里没有", !r.ok); await load();
+    } else if (t.dataset.entity) {
+      const name = t.dataset.entity;
+      const cur = (cache.entities || []).find((x) => x.name === name)?.summary || "";
+      const summary = prompt("给「" + name + "」写一句摘要：", cur);
+      if (summary === null) return;
+      const r = await API.apiPost("entity/summary", { name, summary });
+      toast(r.ok ? "摘要已更新" : "没找到这张卡", !r.ok);
+      if (r.ok) await load();
+    }
+  });
+
+  $("#btn-dream").addEventListener("click", async () => {
+    const day = $("#dream-day").value;
+    if (!confirm("补做 " + (day || "昨天") + " 的梦？会调用一次模型。")) return;
+    $("#btn-dream").disabled = true;
+    try {
+      const r = await API.apiPost("dream/run", { day });
+      toast(r.ok ? ("补好了 " + r.narratives + " 条") : "没做成：没 provider 或没素材", !r.ok);
+      await load();
+    } finally { $("#btn-dream").disabled = false; }
+  });
+
+  (async () => {
+    await API.ready();
+    try { await load(); } catch (e) { toast("加载失败：" + e, true); }
+  })();
+})();
+</script>
+</body>
+</html>

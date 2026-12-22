@@ -1,0 +1,7 @@
+name: dafeiyu_voice
+display_name: 大肥鱼按需语音
+desc: 用户话里提到"语音/说话"时，把这条回复额外转成一条语音发出去（复用已配置的 TTS 服务商）
+version: 1.0.0
+author: dafeiyu
+repo: ""
+astrbot_version: ">=4.20.0"

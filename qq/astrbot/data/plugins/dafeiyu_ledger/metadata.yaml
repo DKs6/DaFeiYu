@@ -1,0 +1,7 @@
+name: dafeiyu_ledger
+display_name: 大肥鱼的 token 账本
+desc: 记录每次模型调用的真实用量（含缓存命中），按天按用途出账单；日预算烧完自动停非必要调用
+version: 1.0.0
+author: dafeiyu
+repo: ""
+astrbot_version: ">=4.20.0"

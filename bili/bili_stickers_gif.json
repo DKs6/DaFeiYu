@@ -1,0 +1,26 @@
+{
+  "astrbot\\data\\plugin_data\\meme_manager\\packs\\blue-fat-fish-meme-pack\\memes\\sad\\0133_被击中(Bits).gif": {
+    "img_src": "http://i0.hdslb.com/bfs/new_dyn/20cf9708024c009c0aaa30a81469a3ec3747573596686905.gif",
+    "img_width": 500,
+    "img_height": 500,
+    "local": "astrbot\\data\\plugin_data\\meme_manager\\packs\\blue-fat-fish-meme-pack\\memes\\sad\\0133_被击中(Bits).gif",
+    "ts": 1792649074.6711926,
+    "source": "astrbot\\data\\plugin_data\\meme_manager\\packs\\blue-fat-fish-meme-pack\\memes\\sad\\0133_被击中(Bits).gif"
+  },
+  "astrbot\\data\\plugin_data\\meme_manager\\packs\\blue-fat-fish-meme-pack\\memes\\entertainment\\0157_魔法.gif": {
+    "img_src": "http://i0.hdslb.com/bfs/new_dyn/209c031a3a6f7b8ab824c30ce10fed063747573596686905.gif",
+    "img_width": 500,
+    "img_height": 500,
+    "local": "astrbot\\data\\plugin_data\\meme_manager\\packs\\blue-fat-fish-meme-pack\\memes\\entertainment\\0157_魔法.gif",
+    "ts": 1792649084.623838,
+    "source": "astrbot\\data\\plugin_data\\meme_manager\\packs\\blue-fat-fish-meme-pack\\memes\\entertainment\\0157_魔法.gif"
+  },
+  "astrbot\\data\\plugin_data\\meme_manager\\packs\\blue-fat-fish-meme-pack\\memes\\affection\\0129_舔舔.gif": {
+    "img_src": "http://i0.hdslb.com/bfs/new_dyn/8f5b7cd4740ddcea77477e29c5bbd91a3747573596686905.gif",
+    "img_width": 500,
+    "img_height": 500,
+    "local": "astrbot\\data\\plugin_data\\meme_manager\\packs\\blue-fat-fish-meme-pack\\memes\\affection\\0129_舔舔.gif",
+    "ts": 1792649332.4203775,
+    "source": "astrbot\\data\\plugin_data\\meme_manager\\packs\\blue-fat-fish-meme-pack\\memes\\affection\\0129_舔舔.gif"
+  }
+}

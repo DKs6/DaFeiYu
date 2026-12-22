@@ -1,0 +1,150 @@
+{
+  "whitelist": [],
+  "blacklist": [],
+  "arbiter": false,
+  "require_at_in_group": true,
+  "enable_reply_parse": false,
+  "debounce_interval": 300,
+  "source_max_size": 90,
+  "source_max_minute": 15,
+  "audio_to_file": true,
+  "single_heavy_render_card": false,
+  "forward_threshold": 2,
+  "show_download_fail_tip": true,
+  "download_timeout": 280,
+  "download_retry_times": 2,
+  "common_timeout": 15,
+  "proxy": "",
+  "clean_cron": "30 2 * * *",
+  "parsers_template": [
+    {
+      "__template_key": "bilibili",
+      "enable": false,
+      "use_proxy": false,
+      "cookies": "",
+      "video_codecs": "AVC",
+      "video_quality": "_720P"
+    },
+    {
+      "__template_key": "douyin",
+      "enable": false,
+      "use_proxy": false,
+      "cookies": ""
+    },
+    {
+      "__template_key": "kuaishou",
+      "enable": false,
+      "use_proxy": false,
+      "cookies": ""
+    },
+    {
+      "__template_key": "weibo",
+      "enable": false,
+      "use_proxy": false,
+      "cookies": ""
+    },
+    {
+      "__template_key": "xhs",
+      "enable": false,
+      "use_proxy": false,
+      "cookies": ""
+    },
+    {
+      "__template_key": "xiaoheihe",
+      "enable": false,
+      "use_proxy": false,
+      "cookies": "",
+      "show_body_text": true,
+      "video_send_mode": "first"
+    },
+    {
+      "__template_key": "qzone",
+      "enable": false,
+      "use_proxy": false,
+      "qzone_credential_source": "snowluma",
+      "snowluma_http_url": "http://127.0.0.1:3000",
+      "snowluma_access_token": "",
+      "snowluma_credential_cache_seconds": 300,
+      "cookies": "",
+      "send_blue_links": false
+    },
+    {
+      "__template_key": "shipinhao",
+      "enable": false,
+      "use_proxy": false,
+      "cookies": ""
+    },
+    {
+      "__template_key": "zhihu",
+      "enable": false,
+      "use_proxy": false,
+      "cookies": ""
+    },
+    {
+      "__template_key": "tiktok",
+      "enable": false,
+      "use_proxy": true,
+      "cookies": ""
+    },
+    {
+      "__template_key": "youtube",
+      "enable": false,
+      "use_proxy": true,
+      "cookies": ""
+    },
+    {
+      "__template_key": "instagram",
+      "enable": false,
+      "use_proxy": true,
+      "cookies": ""
+    },
+    {
+      "__template_key": "twitter",
+      "enable": false,
+      "use_proxy": true,
+      "cookies": ""
+    },
+    {
+      "__template_key": "acfun",
+      "enable": false,
+      "use_proxy": false,
+      "cookies": ""
+    },
+    {
+      "__template_key": "ncm",
+      "enable": false,
+      "use_proxy": false,
+      "cookies": ""
+    },
+    {
+      "__template_key": "nga",
+      "enable": false,
+      "use_proxy": false,
+      "cookies": ""
+    },
+    {
+      "__template_key": "iwara",
+      "enable": false,
+      "use_proxy": false,
+      "cookies": "",
+      "video_quality": "Source",
+      "nsfw": "blur"
+    },
+    {
+      "__template_key": "pixiv",
+      "enable": false,
+      "use_proxy": false,
+      "cookies": "",
+      "nsfw": "send",
+      "max_page": 0
+    },
+    {
+      "__template_key": "allcpp",
+      "enable": false,
+      "use_proxy": false,
+      "cookies": "",
+      "show_work_content": false,
+      "text_max_length": 100
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+[
+  {
+    "bvid": "BV1Js8Tz5EyX",
+    "start": 507.45,
+    "secs": 5.28,
+    "rms_db": -20.100000381469727,
+    "fill_db": -50.1,
+    "file": "ref_08_BV1Js8Tz5EyX_507s.wav",
+    "prompt_text": "美妙的因素不可或是你教父與他們生意",
+    "match_score": 0.145
+  },
+  {
+    "bvid": "BV1Js8Tz5EyX",
+    "start": 494.79,
+    "secs": 3.63,
+    "rms_db": -19.200000762939453,
+    "fill_db": -52.7,
+    "file": "ref_01_BV1Js8Tz5EyX_494s.wav",
+    "prompt_text": "熊明的教授 起庄暴露的熊耶",
+    "match_score": 0.12
+  },
+  {
+    "bvid": "BV1Js8Tz5EyX",
+    "start": 472.71,
+    "secs": 3.63,
+    "rms_db": -22.200000762939453,
+    "fill_db": -48.7,
+    "file": "ref_09_BV1Js8Tz5EyX_472s.wav",
+    "prompt_text": "問我辦錯吧有趣的寫作曲 攻手",
+    "match_score": 0.129
+  },
+  {
+    "bvid": "BV1wn8XzyEA4",
+    "start": 139.5,
+    "secs": 3.57,
+    "rms_db": -21.5,
+    "fill_db": -90.0,
+    "file": "ref_07_BV1wn8XzyEA4_139s.wav",
+    "prompt_text": "寂寞是個傲嬤但多虧他的恩賜",
+    "match_score": 0.105
+  },
+  {
+    "bvid": "BV1Js8Tz5EyX",
+    "start": 386.7,
+    "secs": 3.45,
+    "rms_db": -19.100000381469727,
+    "fill_db": -90.0,
+    "file": "ref_02_BV1Js8Tz5EyX_386s.wav",
+    "prompt_text": "完成這場萬眾攜帶的演奏",
+    "match_score": 0.621,
+    "prompt_text_fixed": "来吧让我们一起完成这场万众期待的演奏",
+    "line_title": "入队·一",
+    "prompt_text_fixed_raw": "来吧，让我们一起，完成这场万众期待的演奏。"
+  },
+  {
+    "bvid": "BV1Js8Tz5EyX",
+    "start": 363.51,
+    "secs": 3.45,
+    "rms_db": -21.0,
+    "fill_db": -90.0,
+    "file": "ref_06_BV1Js8Tz5EyX_363s.wav",
+    "prompt_text": "好何時想回到在彼岸花海的完美旋律",
+    "match_score": 0.308
+  },
+  {
+    "bvid": "BV1Js8Tz5EyX",
+    "start": 212.49,
+    "secs": 3.3,
+    "rms_db": -19.200000762939453,
+    "fill_db": -90.0,
+    "file": "ref_03_BV1Js8Tz5EyX_212s.wav",
+    "prompt_text": "超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻的三星會的人來說 才是一位超頻",
+    "match_score": 0.045
+  },
+  {
+    "bvid": "BV1Js8Tz5EyX",
+    "start": 65.52,
+    "secs": 3.27,
+    "rms_db": -19.399999618530273,
+    "fill_db": -90.0,
+    "file": "ref_04_BV1Js8Tz5EyX_65s.wav",
+    "prompt_text": "又收拾得起落去掌控樂曲的分區",
+    "match_score": 0.189
+  },
+  {
+    "bvid": "BV1Js8Tz5EyX",
+    "start": 44.82,
+    "secs": 3.27,
+    "rms_db": -19.600000381469727,
+    "fill_db": -90.0,
+    "file": "ref_05_BV1Js8Tz5EyX_44s.wav"
+  },
+  {
+    "bvid": "BV1Js8Tz5EyX",
+    "start": 592.13,
+    "secs": 6.0,
+    "rms_db": -19.399999618530273,
+    "fill_db": -90.0,
+    "file": "ref_10_BV1Js8Tz5EyX_592s.wav"
+  }
+]

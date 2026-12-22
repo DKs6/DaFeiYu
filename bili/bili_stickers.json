@@ -1,0 +1,50 @@
+{
+  "astrbot\\data\\plugin_data\\meme_manager\\packs\\blue-fat-fish-meme-pack\\memes\\teasing\\0045_垃圾桶.gif": {
+    "img_src": "http://i0.hdslb.com/bfs/new_dyn/536c5ef0bf808d800b4ff571ade53f653747573596686905.png",
+    "img_width": 480,
+    "img_height": 480,
+    "local": "stickers_static\\0045_垃圾桶.png",
+    "ts": 1792648732.4108717,
+    "source": "astrbot\\data\\plugin_data\\meme_manager\\packs\\blue-fat-fish-meme-pack\\memes\\teasing\\0045_垃圾桶.gif"
+  },
+  "astrbot\\data\\plugin_data\\meme_manager\\packs\\blue-fat-fish-meme-pack\\memes\\sad\\0044_坐牢 2.gif": {
+    "img_src": "http://i0.hdslb.com/bfs/new_dyn/b02070d227f19a8a4050582e23e77df43747573596686905.png",
+    "img_width": 480,
+    "img_height": 480,
+    "local": "stickers_static\\0044_坐牢_2.png",
+    "ts": 1792648732.737772,
+    "source": "astrbot\\data\\plugin_data\\meme_manager\\packs\\blue-fat-fish-meme-pack\\memes\\sad\\0044_坐牢 2.gif"
+  },
+  "astrbot\\data\\plugin_data\\meme_manager\\packs\\blue-fat-fish-meme-pack\\memes\\surprised\\0052_害怕 2.gif": {
+    "img_src": "http://i0.hdslb.com/bfs/new_dyn/f7c5e4258a90e08ec3ba8d8e57ea1f843747573596686905.png",
+    "img_width": 480,
+    "img_height": 480,
+    "local": "stickers_static\\0052_害怕_2.png",
+    "ts": 1792648733.1108124,
+    "source": "astrbot\\data\\plugin_data\\meme_manager\\packs\\blue-fat-fish-meme-pack\\memes\\surprised\\0052_害怕 2.gif"
+  },
+  "astrbot\\data\\plugin_data\\meme_manager\\packs\\blue-fat-fish-meme-pack\\memes\\surprised\\0051_害怕 1.gif": {
+    "img_src": "http://i0.hdslb.com/bfs/new_dyn/a3cd2552950df6485b77e7e2af067bc63747573596686905.png",
+    "img_width": 480,
+    "img_height": 480,
+    "local": "stickers_static\\0051_害怕_1.png",
+    "ts": 1792648733.451414,
+    "source": "astrbot\\data\\plugin_data\\meme_manager\\packs\\blue-fat-fish-meme-pack\\memes\\surprised\\0051_害怕 1.gif"
+  },
+  "astrbot\\data\\plugin_data\\meme_manager\\packs\\blue-fat-fish-meme-pack\\memes\\food\\0087_摇可乐.gif": {
+    "img_src": "http://i0.hdslb.com/bfs/new_dyn/fbed40d81031955d797602b2afe604803747573596686905.png",
+    "img_width": 480,
+    "img_height": 480,
+    "local": "stickers_static\\0087_摇可乐.png",
+    "ts": 1792648768.6136987,
+    "source": "astrbot\\data\\plugin_data\\meme_manager\\packs\\blue-fat-fish-meme-pack\\memes\\food\\0087_摇可乐.gif"
+  },
+  "astrbot\\data\\plugin_data\\meme_manager\\packs\\blue-fat-fish-meme-pack\\memes\\work\\0073_打字(生气).gif": {
+    "img_src": "http://i0.hdslb.com/bfs/new_dyn/665354a28548b861e7d245260296b3a63747573596686905.png",
+    "img_width": 480,
+    "img_height": 480,
+    "local": "stickers_static\\0073_打字(生气).png",
+    "ts": 1792648768.9109604,
+    "source": "astrbot\\data\\plugin_data\\meme_manager\\packs\\blue-fat-fish-meme-pack\\memes\\work\\0073_打字(生气).gif"
+  }
+}

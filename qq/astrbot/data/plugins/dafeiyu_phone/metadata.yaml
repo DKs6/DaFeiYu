@@ -1,0 +1,7 @@
+name: dafeiyu_phone
+display_name: 弗洛洛的手机（MuMu/ADB）
+desc: 通过 ADB 操作 MuMu 模拟器里的B站：打开视频、截图、回桌面；给"刷B站"提供真实的观看画面
+version: 1.0.0
+author: dafeiyu
+repo: ""
+astrbot_version: ">=4.20.0"

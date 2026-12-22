@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "installed_packs": [
+    {
+      "id": "official-001",
+      "name": "官方表情包1号",
+      "version": "1.0.0",
+      "enabled": true,
+      "installed_at": "2026-10-20T15:36:26.860423+00:00"
+    },
+    {
+      "id": "blue-fat-fish-meme-pack",
+      "name": "蓝色大肥鱼表情包",
+      "version": "1.0.0",
+      "enabled": true,
+      "installed_at": "2026-10-20T15:41:19.317789+00:00"
+    },
+    {
+      "id": "deepseek-fanart-meme-pack",
+      "name": "DeepSeek 二创表情包",
+      "version": "1.0.0",
+      "enabled": true,
+      "installed_at": "2026-10-20T15:41:19.899242+00:00"
+    },
+    {
+      "id": "seio-stickers",
+      "name": "AstrBot娘表情包",
+      "version": "2026.09.0",
+      "enabled": true,
+      "installed_at": "2026-10-20T15:49:27.259007+00:00"
+    },
+    {
+      "id": "congyu-meme-pack",
+      "name": "丛雨表情包",
+      "version": "1.0.0",
+      "enabled": true,
+      "installed_at": "2026-10-20T15:49:39.307205+00:00"
+    },
+    {
+      "id": "juxueli-meme-pack",
+      "name": "橘雪莉表情包",
+      "version": "1.0.0",
+      "enabled": true,
+      "installed_at": "2026-10-20T15:49:39.354668+00:00"
+    },
+    {
+      "id": "laffey2-meme-pack",
+      "name": "拉菲2表情包",
+      "version": "1.0.0",
+      "enabled": true,
+      "installed_at": "2026-10-20T15:49:40.740046+00:00"
+    },
+    {
+      "id": "clover-days-meme-pack",
+      "name": "Clover Days 表情包 · 鹰仓杏铃",
+      "version": "1.0.0",
+      "enabled": true,
+      "installed_at": "2026-10-20T15:49:40.886937+00:00"
+    },
+    {
+      "id": "ddzs987-semantic-001",
+      "name": "官方表情包1号 · 社区语义增强版",
+      "version": "1.1.0",
+      "enabled": true,
+      "installed_at": "2026-10-20T15:49:41.387913+00:00"
+    },
+    {
+      "id": "atri-meme-pack",
+      "name": "ATRI 表情包",
+      "version": "1.0.0",
+      "enabled": true,
+      "installed_at": "2026-10-20T15:50:25.087162+00:00"
+    },
+    {
+      "id": "yctf-taffy",
+      "name": "永雏塔菲表情包",
+      "version": "1.0.0",
+      "enabled": true,
+      "installed_at": "2026-10-20T15:50:26.391492+00:00"
+    },
+    {
+      "id": "kipfel",
+      "name": "Kipfel 表情包",
+      "version": "1.1.0",
+      "enabled": true,
+      "installed_at": "2026-10-20T15:50:27.979749+00:00"
+    }
+  ]
+}

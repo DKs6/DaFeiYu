@@ -1,0 +1,7 @@
+name: dafeiyu_memory
+display_name: 大肥鱼的长期记忆
+desc: 把聊天和刷B站的经历记进 SQLite；分层召回、时效事实、实体卡、语义检索、00:30 梦、双时态、关系图与管理页；日记三层（标题+关键词检索+按需展开）
+version: 1.4.1
+author: dafeiyu
+repo: ""
+astrbot_version: ">=4.20.0"

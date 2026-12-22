@@ -1,0 +1,7 @@
+name: dafeiyu_rvc
+display_name: 大肥鱼换声（RVC）
+desc: 回复一条语音或音频，用 RVC 把音色换成弗洛洛；唱歌人声也能换
+version: 0.1.0
+author: dafeiyu
+repo: ""
+astrbot_version: ">=4.20.0"

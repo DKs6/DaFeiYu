@@ -1,0 +1,33 @@
+{
+  "injection_mode": {
+    "description": "记忆注入方式",
+    "type": "string",
+    "default": "temp",
+    "options": ["temp", "system"],
+    "hint": "temp = 挂在本轮用户消息后面（推荐：system prompt 和对话历史保持逐字不变，DeepSeek 的前缀缓存才能命中，输入费用约降到 1/10）；system = 老做法，把记忆块拼进 system prompt，每轮都会让缓存失效。改了要重启 AstrBot。"
+  },
+  "semantic_memory": {
+    "description": "语义检索（复用 AstrBot 的 Embedding Provider）",
+    "type": "bool",
+    "default": true,
+    "hint": "开启后会定期把关系事实做向量索引，并在召回时和关键词分数融合；没有配置 Embedding Provider 时自动退回纯词法。远程 embedding 会把记忆文本发给服务方，介意就关掉或改用本地 Ollama。"
+  },
+  "embedding_provider_id": {
+    "description": "Embedding Provider ID",
+    "type": "string",
+    "default": "",
+    "hint": "留空 = 用第一个可用的 Embedding Provider；填了就用指定 ID（在 AstrBot「模型提供商 → 嵌入」里能看到）。"
+  },
+  "dream_enabled": {
+    "description": "00:30 后的「梦」",
+    "type": "bool",
+    "default": true,
+    "hint": "每天把昨天的日记/经历压成 3-5 条第一人称叙事，并更新实体卡；要重启 AstrBot 后生效。"
+  },
+  "owner_id": {
+    "description": "主人 QQ",
+    "type": "string",
+    "default": "2868452967",
+    "hint": "私聊作用域用；群聊会单独用 group:<群号>，不会串私聊记忆。"
+  }
+}

@@ -1,0 +1,7 @@
+name: dafeiyu_bili
+display_name: 弗洛洛刷B站
+desc: 定时去B站看热门视频、读评论，用弗洛洛的语气留一句感想；配了 Cookie 还能发评论/发动态；所有模型调用都进 token 账本
+version: 1.0.1
+author: dafeiyu
+repo: ""
+astrbot_version: ">=4.20.0"

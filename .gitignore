@@ -1,0 +1,89 @@
+# ============================================================================
+# DaFeiYu .gitignore
+# 原则：仓库只放「代码 + 人设/记忆/日记的文本」。
+# 模型、venv、缓存、登录态、表情包素材都不入库 —— 它们能重装，且合计 ~17 GB。
+#
+# 注意：.gitignore 里 # 只有在行首才是注释，写在模式后面会被当成模式的一部分。
+# 所以下面所有说明都单独成行，不要跟在路径后面。
+# ============================================================================
+
+# ---- 重型运行时（约 17 GB）----
+# RVC 源码 + 训练集 + .venv310(5.7G) + 音色权重
+qq/rvc/
+# CosyVoice2 源码 + 3.9G 模型
+qq/cosyvoice/
+# AstrBot 虚拟环境
+qq/astrbot/.venv/
+# NapCat + QQ 运行时
+qq/napcat/
+
+# ---- 缓存与下载 ----
+# hf / modelscope 模型缓存
+qq/.cache/
+# 弗洛洛语音训练素材（原始切片、训练集、ASR 结果）
+qq/cache/
+# QQ / NapCat 安装包
+qq/downloads/
+
+# ---- 登录态（含 cookie，绝不入库）----
+bili/bili_profile/
+
+# ---- 表情包素材（1.9 GB，按 registry.json 重装即可）----
+qq/astrbot/data/plugin_data/meme_manager/packs/
+
+# ---- 抽帧拼图（第六路，按 bvid 缓存，能重新拉）----
+bili/frames/
+
+# ---- 数据库 / 日志 / 运行时目录 ----
+qq/astrbot/data/*.db
+qq/astrbot/data/*.db-wal
+qq/astrbot/data/*.db-shm
+qq/astrbot/data/data_v4.backup-*.db
+qq/astrbot/data/logs/
+qq/astrbot/data/attachments/
+qq/astrbot/data/temp/
+qq/astrbot/data/workspaces/
+qq/astrbot/data/webchat/
+qq/astrbot/data/t2i_templates/
+qq/astrbot/logs/
+qq/logs/
+*.log
+
+# ---- 记忆库（二进制、每小时都在变；由 backups/ 里的快照负责）----
+self/memory/*.db
+self/memory/*.db-wal
+self/memory/*.db-shm
+
+# ---- 音频 / 权重产物 ----
+qq/voice_refs/
+*.wav
+*.mp3
+*.pth
+*.index
+
+# ---- 二进制 / 运行期产物（第二轮补充）----
+# ffmpeg.exe 等外部可执行
+qq/bin/
+# 离线 whl 包
+qq/wheelhouse/
+# 语音素材历史备份（m4a）
+qq/backups/
+# 测试用消息流水
+qq/data/logs/
+# 第三方插件的内容解析缓存（mp4/jpg）
+qq/astrbot/data/plugin_data/*/cache/
+# AstrBot 自己生成的插件注册表
+qq/astrbot/data/plugins.json
+# 表情包插件的仓库宣传图
+qq/astrbot/data/plugins/meme_manager/.github/
+# 记忆库的所有变体（.bak-* 等）
+self/memory/*.db*
+
+# ---- 通用 ----
+__pycache__/
+*.pyc
+.venv*/
+node_modules/
+*.tmp
+Thumbs.db
+.DS_Store

@@ -1,0 +1,7 @@
+name: dafeiyu_linkreader
+display_name: 大肥鱼读链接
+desc: 你发B站/抖音/快手/小红书链接，她自己去读标题、作者、简介、热评，跟你聊内容；不下载、不转发视频文件
+version: 1.0.0
+author: dafeiyu
+repo: ""
+astrbot_version: ">=4.20.0"

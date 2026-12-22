@@ -1,0 +1,7 @@
+name: dafeiyu_proactive
+display_name: 弗洛洛主动搭话
+desc: 隔一段时间（45–150 分钟随机）主动给指定 QQ 发一句话；深夜静默，你刚聊过就不打扰
+version: 1.0.0
+author: dafeiyu
+repo: ""
+astrbot_version: ">=4.20.0"

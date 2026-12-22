@@ -1,0 +1,7 @@
+name: dafeiyu_human
+display_name: 大肥鱼的人味
+desc: 把长回复拆成几条、中间停一下，像真人打字；按手机屏宽折行，颜文字不会被切两半
+version: 1.1.0
+author: dafeiyu
+repo: ""
+astrbot_version: ">=4.20.0"
